@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PocketHost — Live Android Web Server</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero card">
+      <div class="hero-top">
+        <img src="./assets/logo.svg" alt="PocketHost Logo" class="logo" />
+        <span class="pill">
+          <span class="dot"></span>
+          LIVE OVER HTTPS
+        </span>
+      </div>
+      <h1>Served Straight From an Android Phone</h1>
+      <p class="subtitle">
+        This multi-file static website (HTML, CSS, JavaScript, JPG, PNG, SVG, JSON, and nested routes)
+        is hosted directly on your phone using <strong>PocketHost</strong> (Ktor CIO + Cloudflare Tunnel).
+      </p>
+      <div class="hero-banner">
+        <img src="./assets/observatory.jpg" alt="Futuristic Mountain Observatory" loading="eager" />
+      </div>
+      <nav class="actions">
+        <button id="pingBtn" class="btn primary" type="button">Fetch JSON Asset</button>
+        <a href="./about/" class="btn secondary">Test Subpage (/about/)</a>
+        <a href="./not-a-real-page" class="btn ghost">Test 404 Page</a>
+      </nav>
+    </header>
+
+    <section class="grid">
+      <article class="card stat">
+        <span class="label">PROTOCOL &amp; HOST</span>
+        <strong id="hostValue" class="mono">Loading...</strong>
+        <small id="protocolBadge">Checking TLS...</small>
+      </article>
+
+      <article class="card stat">
+        <span class="label">LOCAL BROWSER TIME</span>
+        <strong id="clockValue" class="mono">--:--:--</strong>
+        <small id="dateValue">---</small>
+      </article>
+
+      <article class="card stat">
+        <span class="label">JSON FETCH CHECK</span>
+        <strong id="pingResult" class="mono">Ready</strong>
+        <small id="pingDetail">Click "Fetch JSON Asset" to test live logs</small>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Image Streaming Gallery (JPG • PNG • SVG)</h2>
+      <div class="gallery">
+        <figure class="gallery-item">
+          <img src="./assets/observatory.jpg" alt="Aurora Observatory JPG" />
+          <figcaption><code>assets/observatory.jpg</code> • image/jpeg</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="./assets/server-card.png" alt="PocketHost Server Card PNG" />
+          <figcaption><code>assets/server-card.png</code> • image/png</figcaption>
+        </figure>
+        <figure class="gallery-item svg-tile">
+          <img src="./assets/logo.svg" alt="PocketHost Vector Logo SVG" />
+          <figcaption><code>assets/logo.svg</code> • image/svg+xml</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card checklist">
+      <h2>Static Asset Verification</h2>
+      <ul>
+        <li><code>GET /</code> → <code>index.html</code> (HTML5)</li>
+        <li><code>GET /assets/styles.css</code> → External stylesheet</li>
+        <li><code>GET /assets/app.js</code> → External JavaScript</li>
+        <li><code>GET /assets/observatory.jpg</code> → High-res JPEG image streaming</li>
+        <li><code>GET /assets/server-card.png</code> → PNG graphic streaming</li>
+        <li><code>GET /assets/logo.svg</code> → Vector SVG MIME type</li>
+        <li><code>GET /data/status.json</code> → Live JSON fetch test</li>
+        <li><code>GET /about/</code> → Nested directory <code>index.html</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

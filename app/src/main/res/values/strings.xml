@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PocketHost</string>
+    <string name="notification_channel_name">PocketHost Server</string>
+    <string name="notification_channel_desc">Persistent status for the embedded HTTP server and Cloudflare Tunnel</string>
+</resources>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAIRO SATO — Architectural &amp; Spatial Direction</title>
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --panel: #151518;
+      --border: #26262b;
+      --text: #f5f3ef;
+      --muted: #98958f;
+      --accent: #e8ff47;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+    header {
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .logo { font-weight: 800; letter-spacing: .12em; font-size: 14px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    .hero { padding: clamp(44px, 8vw, 96px) 0 44px; border-bottom: 1px solid var(--border); }
+    .hero h1 {
+      margin: 0; font-size: clamp(38px, 7.2vw, 88px); line-height: .95; letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      margin-top: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: end;
+    }
+    .hero-sub p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 540px; }
+    .stats { display: flex; gap: 28px; justify-content: flex-end; flex-wrap: wrap; }
+    .stat strong { display: block; font-size: 30px; letter-spacing: -.03em; }
+    .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    .work-head {
+      padding: 36px 0 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 15px; font: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .tab.active { background: var(--accent); color: #0c0c0d; border-color: var(--accent); }
+
+    .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 56px; }
+    .case {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; cursor: pointer; transition: border-color .2s ease, transform .2s ease;
+    }
+    .case:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .case-img { aspect-ratio: 16/10; overflow: hidden; background: #000; }
+    .case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .case:hover .case-img img { transform: scale(1.06); }
+    .case-meta { padding: 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .case-meta h3 { margin: 4px 0 0; font-size: 21px; }
+    .case-cat { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+    .year { font-size: 12px; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+
+    .contact {
+      border-top: 1px solid var(--border); padding: 52px 0 64px;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px;
+    }
+    .contact h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.03em; }
+    form { display: grid; gap: 12px; }
+    input, textarea, select {
+      width: 100%; background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; font: inherit;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .submit-btn {
+      background: var(--accent); color: #0c0c0d; border: 0; border-radius: 12px;
+      padding: 14px 20px; font: inherit; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 70;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      max-width: 780px; width: 100%; max-height: 90vh; overflow: auto;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+    }
+    .modal-card img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    .modal-body { padding: 24px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    @media (max-width: 760px) {
+      .hero-sub, .cases, .contact { grid-template-columns: 1fr; }
+      .stats { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">KAIRO SATO®</div>
+      <div class="status-pill"><span class="dot"></span> Available for Q2–Q3 Commissions</div>
+    </header>
+
+    <section class="hero">
+      <h1>Spatial Design &amp; <em>Digital</em> Architecture</h1>
+      <div class="hero-sub">
+        <p>Multidisciplinary creative studio crafting sculptural spaces, hardware identity systems, and quiet digital flagships across Tokyo, Zurich, and Oslo.</p>
+        <div class="stats">
+          <div class="stat"><strong>42</strong><span>Built Works</span></div>
+          <div class="stat"><strong>14</strong><span>Design Awards</span></div>
+          <div class="stat"><strong>9 yrs</strong><span>Practice</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="work-head">
+        <strong style="letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--muted)">Selected Index (2023–2026)</strong>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-type="All">All</button>
+          <button class="tab" data-type="Architecture">Architecture</button>
+          <button class="tab" data-type="Industrial">Industrial</button>
+          <button class="tab" data-type="Exhibition">Exhibition</button>
+        </div>
+      </div>
+      <div class="cases" id="caseGrid"></div>
+    </section>
+
+    <section class="contact">
+      <div>
+        <span class="case-cat">Start a Dialogue</span>
+        <h2>Have an ambitious space or product?</h2>
+        <p style="color:var(--muted);line-height:1.6;">Send a concise brief. Every inquiry is reviewed personally within 48 hours.</p>
+      </div>
+      <form id="briefForm">
+        <input required placeholder="Your Name / Studio" id="cName" />
+        <input required type="email" placeholder="Work Email" id="cEmail" />
+        <select id="cScope">
+          <option>Architectural Concept</option>
+          <option>Brand &amp; Industrial Direction</option>
+          <option>Digital Flagship Experience</option>
+        </select>
+        <textarea rows="3" required placeholder="Timeline, location, and goals..." id="cMsg"></textarea>
+        <button class="submit-btn" type="submit">Transmit Brief</button>
+        <div id="briefStatus" style="font-size:13px;color:var(--accent);min-height:18px;"></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <img id="mImg" alt="" />
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <div class="case-cat" id="mCat"></div>
+            <h2 id="mTitle" style="margin:4px 0 0;"></h2>
+          </div>
+          <button class="tab" id="closeModal">Close</button>
+        </div>
+        <p id="mDesc" style="color:var(--muted);line-height:1.7;margin:16px 0;"></p>
+        <div id="mSpecs" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CASES = [
+      {
+        title: "Nordic Lakeside Pavilion", type: "Architecture", year: "2026", location: "Oslo, Norway",
+        img: "./images/pavilion.jpg",
+        desc: "A cantilevered timber-and-glass contemplation pavilion hovering above glacial water. Engineered with passive geothermal radiant floors and acoustic cedar slats.",
+        specs: ["640 m² Footprint", "Cross-Laminated Pine", "Zero-Carbon Envelope"]
+      },
+      {
+        title: "Obsidian Twilight Atelier", type: "Exhibition", year: "2025", location: "Kyoto, Japan",
+        img: "./images/obsidian.jpg",
+        desc: "An intimate monolithic listening room and design gallery carved in charred basalt and indirect horizon lighting for a private sound-art residency.",
+        specs: ["RT60 0.32s Acoustics", "Monolithic Basalt", "Custom LED Horizon"]
+      },
+      {
+        title: "Solstice Peak Observatory", type: "Architecture", year: "2025", location: "Zermatt, Switzerland",
+        img: "./images/observatory.jpg",
+        desc: "High-altitude alpine research shelter and stargazing lounge combining wind-tunnel-tested aluminum shells with heated triple-glazed oculus domes.",
+        specs: ["3,100m Elevation", "Wind Load 240 km/h", "Solar Microgrid"]
+      },
+      {
+        title: "K-01 Acoustic Monolith", type: "Industrial", year: "2024", location: "Zurich, Switzerland",
+        img: "./images/acoustics.jpg",
+        desc: "Complete industrial design and tactile material system for a flagship reference headphone sculpted from bead-blasted aluminum and Italian lambskin.",
+        specs: ["Red Dot Best of Best", "295g Ultra-Light", "Modular Earcups"]
+      }
+    ];
+
+    let filter = "All";
+    function render() {
+      const items = filter === "All" ? CASES : CASES.filter(c => c.type === filter);
+      document.getElementById("caseGrid").innerHTML = items.map((c, idx) => `
+        <article class="case" onclick="openCase(${CASES.indexOf(c)})">
+          <div class="case-img"><img src="${c.img}" alt="${c.title}" loading="lazy" /></div>
+          <div class="case-meta">
+            <div>
+              <div class="case-cat">${c.type} · ${c.location}</div>
+              <h3>${c.title}</h3>
+            </div>
+            <span class="year">${c.year}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openCase(index) {
+      const c = CASES[index];
+      document.getElementById("mImg").src = c.img;
+      document.getElementById("mCat").textContent = `${c.type} · ${c.location} · ${c.year}`;
+      document.getElementById("mTitle").textContent = c.title;
+      document.getElementById("mDesc").textContent = c.desc;
+      document.getElementById("mSpecs").innerHTML = c.specs.map(s => `<span class="year">${s}</span>`).join("");
+      document.getElementById("modal").classList.add("open");
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      if (!e.target.matches(".tab")) return;
+      filter = e.target.dataset.type;
+      document.querySelectorAll("#tabs .tab").forEach(b => b.classList.toggle("active", b === e.target));
+      render();
+    });
+    document.getElementById("closeModal").onclick = () => document.getElementById("modal").classList.remove("open");
+    document.getElementById("modal").onclick = (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+    document.getElementById("briefForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      document.getElementById("briefStatus").textContent = `Thank you, ${name}. Your project brief was logged (Demo).`;
+      e.target.reset();
+    });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+*.iml
+.gradle
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+release/
+keystore/
+keystore.properties
+# Optionally keep libcloudflared.so out of git (re-fetch with scripts/download-cloudflared.ps1)
+app/src/main/jniLibs/arm64-v8a/libcloudflared.so
+app/src/main/jniLibs/armeabi-v7a/libcloudflared.so

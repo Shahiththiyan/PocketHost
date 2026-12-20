@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VELOCE — Precision Acoustic &amp; Titanium Hardware</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --ink: #111111;
+      --muted: #66645e;
+      --line: #e4e1d8;
+      --accent: #0f172a;
+      --gold: #b58842;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246,245,242,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1220px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: .24em; font-size: 15px; }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .cart-btn {
+      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .cart-count {
+      background: var(--gold); color: #111; font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; font-size: 11px;
+    }
+    .hero {
+      max-width: 1220px; margin: 24px auto 0; padding: 0 20px;
+    }
+    .hero-card {
+      position: relative; border-radius: 26px; overflow: hidden; min-height: 490px;
+      background: #0d1016; color: #fff; display: grid; align-items: end;
+    }
+    .hero-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: .72; transform: scale(1.01);
+    }
+    .hero-overlay {
+      position: relative; z-index: 2; padding: clamp(24px, 5vw, 56px);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,12,18,.88) 78%);
+      max-width: 720px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+      color: #f3d299; margin-bottom: 12px; font-weight: 700;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(32px, 5.5vw, 58px); line-height: 1.03; letter-spacing: -.03em; }
+    .hero-overlay p { margin: 0 0 22px; color: #d6dae3; font-size: 16px; line-height: 1.6; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-light { background: #fff; color: #111; }
+    .btn-ghost { border-color: rgba(255,255,255,.38); color: #fff; background: rgba(255,255,255,.08); }
+
+    .section { max-width: 1220px; margin: 54px auto; padding: 0 20px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 8px 15px; font: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px; }
+    .product {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .product:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(17,17,17,.07); }
+    .thumb { position: relative; aspect-ratio: 4/3; background: #14171f; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .product:hover .thumb img { transform: scale(1.05); }
+    .tag {
+      position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,.92); color: #111; padding: 5px 10px; border-radius: 999px;
+    }
+    .p-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .p-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); font-weight: 700; }
+    .p-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .p-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .p-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .price { font-size: 18px; font-weight: 800; }
+    .add-btn {
+      border: 0; background: var(--ink); color: #fff; border-radius: 999px;
+      padding: 9px 15px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .add-btn:hover { background: #2d2d2d; }
+
+    .perks {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+      margin-top: 36px;
+    }
+    .perk {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+    }
+    .perk strong { display: block; margin-bottom: 6px; font-size: 15px; }
+    .perk span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    /* Slide-over Cart Drawer */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 60;
+      display: none; justify-content: flex-end;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(430px, 100vw); height: 100%; background: var(--surface);
+      display: flex; flex-direction: column; box-shadow: -20px 0 50px rgba(0,0,0,.2);
+    }
+    .drawer-head {
+      padding: 20px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-body { padding: 18px 20px; overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .cart-item {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty button {
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--bg); cursor: pointer; font-weight: 700;
+    }
+    .drawer-foot { padding: 20px; border-top: 1px solid var(--line); background: #faf9f6; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .checkout-btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: 0; background: var(--ink); color: #fff;
+      font: inherit; font-weight: 700; cursor: pointer; font-size: 14px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #111; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 13px;
+      font-weight: 600; z-index: 80; transition: transform .25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 20px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">VELOCE</a>
+      <nav class="nav-links">
+        <a href="#catalog">Collection</a>
+        <a href="#craft">Engineering</a>
+        <a href="#catalog" onclick="setFilter('Audio')">Audio</a>
+        <a href="#catalog" onclick="setFilter('Wearables')">Wearables</a>
+      </nav>
+      <button class="cart-btn" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <img src="./images/studio-hero.jpg" alt="Veloce Flagship Studio Collection" />
+      <div class="hero-overlay">
+        <span class="eyebrow">Edition 04 · Swiss Industrial Design</span>
+        <h1>Machined Titanium.<br/>Zero Compromise.</h1>
+        <p>Reference-grade wireless acoustics and Grade-5 titanium wearables engineered for minimalists who demand studio precision everywhere.</p>
+        <div class="btn-row">
+          <a href="#catalog" class="btn btn-light">Shop Flagships</a>
+          <button class="btn btn-ghost" onclick="addToCart('v-head-01')">Quick Add Headphones · $549</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" style="color:var(--gold);margin-bottom:4px;">Direct-to-Collector</span>
+        <h2>Signature Hardware</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-cat="All">All</button>
+        <button class="chip" data-cat="Audio">Audio</button>
+        <button class="chip" data-cat="Wearables">Wearables</button>
+        <button class="chip" data-cat="Studio">Studio</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div class="perks" id="craft">
+      <div class="perk"><strong>5-Year Hardware Warranty</strong><span>Direct Swiss replacement guarantee on all anodized titanium chassis and planar drivers.</span></div>
+      <div class="perk"><strong>Lossless 24-Bit Acoustic Tuning</strong><span>Individually calibrated in anechoic chambers before serial laser engraving.</span></div>
+      <div class="perk"><strong>Express Global Courier</strong><span>Carbon-neutral 48-hour air dispatch with insured signature delivery.</span></div>
+    </div>
+  </section>
+
+  <footer>VELOCE Industrial Audio &amp; Horology · Interactive E-Commerce Showcase hosted via PocketHost</footer>
+
+  <div class="backdrop" id="cartBackdrop">
+    <div class="drawer" role="dialog" aria-label="Shopping Bag">
+      <div class="drawer-head">
+        <strong>Your Bag</strong>
+        <button class="chip" id="closeCart">Close</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="row-between">
+          <span style="color:var(--muted)">Subtotal</span>
+          <strong style="font-size:20px" id="cartSubtotal">$0</strong>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Complete Demo Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "v-head-01", name: "VELOCE A1 Planar", cat: "Audio", price: 549, tag: "Bestseller", img: "./images/headphones.jpg", desc: "45mm beryllium-coated planar drivers, 52-hour battery, adaptive studio ANC." },
+      { id: "v-watch-02", name: "Chronos Ti-5 Ultra", cat: "Wearables", price: 790, tag: "Grade-5 Titanium", img: "./images/watch-pro.jpg", desc: "Sapphire crystal micro-OLED, dual-band GPS, 100m dive rating & ECG telemetry." },
+      { id: "v-watch-03", name: "Chronos Obsidian Noir", cat: "Wearables", price: 890, tag: "Limited Run", img: "./images/watch-edition.jpg", desc: "DLC matte black titanium finish with fluoroelastomer sport strap and wireless dock." },
+      { id: "v-studio-04", name: "Monolith Desk DAC", cat: "Studio", price: 420, tag: "New Release", img: "./images/studio-hero.jpg", desc: "Balanced 4.4mm + XLR desktop headphone amplifier carved from solid billet aluminum." }
+    ];
+
+    let activeFilter = "All";
+    const cart = new Map();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function setFilter(cat) {
+      activeFilter = cat;
+      document.querySelectorAll("#filters .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = activeFilter === "All" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeFilter);
+      grid.innerHTML = list.map(p => `
+        <article class="product">
+          <div class="thumb">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="tag">${p.tag}</span>
+          </div>
+          <div class="p-body">
+            <span class="p-cat">${p.cat}</span>
+            <h3 class="p-title">${p.name}</h3>
+            <p class="p-desc">${p.desc}</p>
+            <div class="p-foot">
+              <span class="price">$${p.price}</span>
+              <button class="add-btn" onclick="addToCart('${p.id}')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart.set(id, (cart.get(id) || 0) + 1);
+      const item = PRODUCTS.find(p => p.id === id);
+      renderCart();
+      showToast(`Added ${item.name} to bag`);
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart.get(id) || 0) + delta;
+      if (next <= 0) cart.delete(id);
+      else cart.set(id, next);
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const entries = [];
+      for (const [id, qty] of cart.entries()) {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) continue;
+        totalCount += qty;
+        subtotal += p.price * qty;
+        entries.push({ p, qty });
+      }
+      document.getElementById("cartCount").textContent = String(totalCount);
+      document.getElementById("cartSubtotal").textContent = "$" + subtotal.toLocaleString();
+      const box = document.getElementById("cartItems");
+      if (!entries.length) {
+        box.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:40px;">Your bag is empty. Explore the flagship collection to add hardware.</p>`;
+        return;
+      }
+      box.innerHTML = entries.map(({ p, qty }) => `
+        <div class="cart-item">
+          <img src="${p.img}" alt="${p.name}" />
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:12px;color:var(--muted)">$${p.price} each</div>
+            <div class="qty">
+              <button onclick="updateQty('${p.id}', -1)">-</button>
+              <span>${qty}</span>
+              <button onclick="updateQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+          <strong>$${(p.price * qty).toLocaleString()}</strong>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (e.target.matches(".chip")) setFilter(e.target.dataset.cat);
+    });
+    const backdrop = document.getElementById("cartBackdrop");
+    document.getElementById("openCart").onclick = () => backdrop.classList.add("open");
+    document.getElementById("closeCart").onclick = () => backdrop.classList.remove("open");
+    backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
+    document.getElementById("checkoutBtn").onclick = () => {
+      if (!cart.size) { showToast("Add an item first!"); return; }
+      const orderId = "VEL-" + Math.floor(100000 + Math.random() * 900000);
+      cart.clear();
+      renderCart();
+      backdrop.classList.remove("open");
+      showToast(`Order ${orderId} confirmed (Demo)`);
+    };
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

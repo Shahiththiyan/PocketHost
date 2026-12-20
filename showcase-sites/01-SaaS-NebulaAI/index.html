@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NebulaAI — Sub-20ms Global Inference Cloud</title>
+  <style>
+    :root {
+      --bg: #050711;
+      --surface: #0d1224;
+      --border: #1d2645;
+      --text: #f3f6ff;
+      --muted: #93a0c2;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(124,58,237,.18), transparent 45%), var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5,7,17,.8); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+    .orb {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: conic-gradient(from 120deg, var(--cyan), var(--violet), var(--cyan));
+    }
+    .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .links a:hover { color: var(--text); }
+    .cta {
+      border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; font-size: 13px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #050711; cursor: pointer;
+    }
+
+    .hero {
+      padding: 46px 0 36px;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;
+      color: var(--cyan); background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(34px, 5vw, 58px); line-height: 1.03; letter-spacing: -.035em; }
+    .grad { background: linear-gradient(90deg, #fff, var(--cyan), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { margin: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+    .hero-visual {
+      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 24px 70px rgba(56,189,248,.16);
+    }
+    .hero-visual img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; }
+
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 28px 0 48px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    }
+    .m-val { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+    .m-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+    .playground { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 54px; }
+    textarea, select {
+      width: 100%; background: #070b18; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font: inherit;
+    }
+    pre {
+      margin: 0; background: #070b18; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px; color: #bae6fd; white-space: pre-wrap; min-height: 148px; line-height: 1.55;
+    }
+    .pricing-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px;
+    }
+    .toggle button {
+      border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 999px;
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .toggle button.active { background: var(--cyan); color: #050711; }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 60px; }
+    .tier.featured { border-color: var(--cyan); box-shadow: 0 0 36px rgba(56,189,248,.14); }
+    .tier-price { font-size: 38px; font-weight: 800; margin: 12px 0; }
+    .tier ul { padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      .hero, .playground { grid-template-columns: 1fr; }
+      .links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="orb"></span> NebulaAI</a>
+      <nav class="links">
+        <a href="#playground">Playground</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a href="#playground" class="cta">Launch Sandbox</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">v4.2 Engine Live · 18ms Median TTFT</div>
+        <h1>Deploy <span class="grad">Frontier Models</span> at Edge Speed.</h1>
+        <p>Serverless GPU inference across 42 global PoPs with zero cold starts, token-streaming WebSockets, and SOC-2 Type II isolation out of the box.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#playground" class="cta" style="padding:13px 22px;font-size:14px;">Test Live Playground</a>
+          <a href="#pricing" style="padding:13px 22px;border-radius:999px;border:1px solid var(--border);font-weight:600;font-size:14px;">View Pricing</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="./images/hero.jpg" alt="NebulaAI 3D Neural Core" />
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="card"><div class="m-val">18 ms</div><div class="m-lbl">Time to First Token</div></div>
+      <div class="card"><div class="m-val">410 tok/s</div><div class="m-lbl">Throughput / Stream</div></div>
+      <div class="card"><div class="m-val">99.99%</div><div class="m-lbl">Global Uptime SLA</div></div>
+      <div class="card"><div class="m-val">42 PoPs</div><div class="m-lbl">Edge GPU Clusters</div></div>
+    </section>
+
+    <section class="playground" id="playground">
+      <div class="card">
+        <strong style="display:block;margin-bottom:10px;">Interactive Inference Simulator</strong>
+        <select id="modelSelect" style="margin-bottom:10px;">
+          <option value="nebula-ultra-70b">nebula-ultra-70b (Reasoning · 128k ctx)</option>
+          <option value="nebula-flash-8b">nebula-flash-8b (Ultra-Low Latency)</option>
+          <option value="nebula-coder-32b">nebula-coder-32b (Code Synthesis)</option>
+        </select>
+        <textarea id="promptBox" rows="4">Design a zero-downtime edge caching strategy for a global e-commerce API.</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <span id="simStats" style="font-size:12px;color:var(--ok);">Ready · 0 tokens</span>
+          <button class="cta" id="runBtn">Stream Response</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:10px;">Streaming Output</strong>
+        <pre id="outputBox">// Click "Stream Response" to benchmark simulated token streaming...</pre>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="pricing-head">
+        <div>
+          <h2 style="margin:0;font-size:30px;">Simple, Predictable Compute</h2>
+          <span style="color:var(--muted);font-size:14px;">Switch billing cadence anytime.</span>
+        </div>
+        <div class="toggle" id="billingToggle">
+          <button class="active" data-bill="monthly">Monthly</button>
+          <button data-bill="annual">Annual (-25%)</button>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="card tier">
+          <strong>Starter</strong>
+          <div class="tier-price" data-m="$0" data-y="$0">$0<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+          <ul><li>5M free sandbox tokens</li><li>20 req/sec burst limit</li><li>Community Discord support</li></ul>
+        </div>
+        <div class="card tier featured">
+          <strong style="color:var(--cyan)">Scale · Most Popular</strong>
+          <div class="tier-price" data-m="$79" data-y="$59">$79<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+          <ul><li>150M tokens included</li><li>Dedicated speculative decoding</li><li>99.99% uptime SLA &amp; analytics</li></ul>
+        </div>
+        <div class="card tier">
+          <strong>Enterprise</strong>
+          <div class="tier-price" data-m="$490" data-y="$369">$490<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+          <ul><li>Private VPC &amp; zero data retention</li><li>Custom LoRA hot-swapping</li><li>24/7 solutions engineer</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>NebulaAI Cloud · Futuristic AI SaaS Showcase hosted via PocketHost</footer>
+
+  <script>
+    let streamTimer = null;
+    document.getElementById("runBtn").onclick = () => {
+      clearInterval(streamTimer);
+      const model = document.getElementById("modelSelect").value;
+      const prompt = document.getElementById("promptBox").value.trim() || "Hello NebulaAI";
+      const out = document.getElementById("outputBox");
+      const stats = document.getElementById("simStats");
+      const reply = `[model: ${model} | edge: sin-01 | ttft: 17ms]\n\n1. Route read queries through Anycast edge workers with stale-while-revalidate (TTL 30s).\n2. Partition cache keys by currency + region header to keep hit ratio > 96%.\n3. Trigger atomic surrogate-key purges from your write pipeline on inventory updates.\n\nPrompt analyzed: "${prompt.slice(0, 72)}"`;
+      const tokens = reply.split(" ");
+      let i = 0;
+      out.textContent = "";
+      const start = performance.now();
+      streamTimer = setInterval(() => {
+        if (i >= tokens.length) {
+          clearInterval(streamTimer);
+          const sec = ((performance.now() - start) / 1000).toFixed(2);
+          stats.textContent = `Done · ${tokens.length} tokens in ${sec}s`;
+          return;
+        }
+        out.textContent += (i === 0 ? "" : " ") + tokens[i++];
+        stats.textContent = `Streaming... ${i} tokens`;
+      }, 28);
+    };
+
+    document.getElementById("billingToggle").addEventListener("click", (e) => {
+      if (!e.target.matches("button")) return;
+      const annual = e.target.dataset.bill === "annual";
+      document.querySelectorAll("#billingToggle button").forEach(b => b.classList.toggle("active", b === e.target));
+      document.querySelectorAll(".tier-price").forEach(el => {
+        const val = annual ? el.dataset.y : el.dataset.m;
+        el.innerHTML = `${val}<span style="font-size:14px;color:var(--muted)">/mo</span>`;
+      });
+    });
+  </script>
+</body>
+</html>

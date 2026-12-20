@@ -1,0 +1,6 @@
+{
+  "app": "PocketHost",
+  "engine": "Ktor CIO + Cloudflare Tunnel",
+  "status": "online",
+  "message": "Hello from your Android web server!"
+}

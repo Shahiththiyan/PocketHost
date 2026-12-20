@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PocketHost — 6-Site Live Testing Showcase</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #111827;
+      --border: #243047;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 56px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+      color: var(--ok); background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    h1 { margin: 14px 0 8px; font-size: clamp(28px, 5vw, 44px); letter-spacing: -.03em; }
+    p.sub { margin: 0 0 28px; color: var(--muted); max-width: 680px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease;
+      text-decoration: none; color: inherit;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .thumb { aspect-ratio: 16/9; background: #0b1222; overflow: hidden; position: relative; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .num {
+      position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 800;
+      background: rgba(7,11,20,.86); color: var(--accent); border: 1px solid rgba(56,189,248,.4);
+      padding: 4px 10px; border-radius: 999px; letter-spacing: .06em;
+    }
+    .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .body h2 { margin: 0; font-size: 20px; }
+    .body p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; flex: 1; }
+    .open {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent); font-weight: 700; font-size: 13px;
+    }
+    .fintech-preview {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0b132b 0%, #112240 50%, #0d2a3d 100%);
+      display: flex; flex-direction: column; justify-content: center; padding: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Hosted Live on Samsung Galaxy A13 · PocketHost + Termux</div>
+    <h1>6 High-Craft Test Websites</h1>
+    <p class="sub">Click any site below to test live over public HTTPS right now. All 6 sites are also saved individually inside <code>/sdcard/Download/PocketHostSites/</code> so you can host any single one directly in PocketHost Static Website mode.</p>
+
+    <div class="grid">
+      <a class="card" href="./01-SaaS-NebulaAI/">
+        <div class="thumb"><img src="./01-SaaS-NebulaAI/images/hero.jpg" alt="NebulaAI" /><span class="num">01 · AI SAAS</span></div>
+        <div class="body">
+          <h2>NebulaAI Cloud</h2>
+          <p>Dark-mode AI inference SaaS with live token-streaming playground simulator, model picker, and monthly/annual pricing toggle.</p>
+          <span class="open">Launch NebulaAI →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./02-Restaurant-Saffron/">
+        <div class="thumb"><img src="./02-Restaurant-Saffron/images/hero.jpg" alt="Saffron and Ember" /><span class="num">02 · FINE DINING</span></div>
+        <div class="body">
+          <h2>Saffron &amp; Ember</h2>
+          <p>Michelin-style candlelit editorial dining website with filterable tasting menu and interactive table reservation booking.</p>
+          <span class="open">Launch Saffron &amp; Ember →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./03-Ecommerce-Veloce/">
+        <div class="thumb"><img src="./03-Ecommerce-Veloce/images/headphones.jpg" alt="Veloce Store" /><span class="num">03 · E-COMMERCE</span></div>
+        <div class="body">
+          <h2>VELOCE Hardware Store</h2>
+          <p>Minimalist luxury audio &amp; titanium wearable store with category filters, slide-over shopping bag, live totals, and demo checkout.</p>
+          <span class="open">Launch VELOCE Store →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./04-Portfolio-Kairo/">
+        <div class="thumb"><img src="./04-Portfolio-Kairo/images/pavilion.jpg" alt="Kairo Sato" /><span class="num">04 · PORTFOLIO</span></div>
+        <div class="body">
+          <h2>Kairo Sato Studio</h2>
+          <p>Architectural &amp; industrial design portfolio featuring filterable case studies, high-res detail modals, and commission brief form.</p>
+          <span class="open">Launch Kairo Portfolio →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./05-Fitness-ApexPulse/">
+        <div class="thumb"><img src="./05-Fitness-ApexPulse/images/hero.jpg" alt="Apex Pulse" /><span class="num">05 · FITNESS CLUB</span></div>
+        <div class="body">
+          <h2>APEX PULSE Athletic Club</h2>
+          <p>High-contrast neon-lime training studio with live weekly class booking by day and an interactive BMI &amp; calorie calculator.</p>
+          <span class="open">Launch APEX PULSE →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./06-Dashboard-FinPulse/">
+        <div class="thumb">
+          <div class="fintech-preview">
+            <span style="font-size:11px;color:#22d3ee;letter-spacing:.1em;font-weight:700;">LIVE WEALTH SPA</span>
+            <strong style="font-size:30px;margin:6px 0;">$148,920.40</strong>
+            <span style="font-size:13px;color:#34d399;">+$3,412.80 (+2.34% today)</span>
+          </div>
+          <span class="num">06 · FINTECH SPA</span>
+        </div>
+        <div class="body">
+          <h2>FinPulse Wealth Dashboard</h2>
+          <p>Multi-view client-side SPA dashboard with live ticking markets, SVG equity curve, instant buy simulator, and transfer flow.</p>
+          <span class="open">Launch FinPulse SPA →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
